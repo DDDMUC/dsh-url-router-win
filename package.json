@@ -1,7 +1,7 @@
 {
   "name": "dsh-url-router-win",
-  "version": "0.1.0",
-  "description": "DSH 地址栏路由插件的 Windows 版：每个界面都有自己的链接（会话 / 主面板 / 插件页与组件页 / 任务看板 / 设置），整行即真链接；地址栏画进 Windows 标题栏，点一下全选、并列出最近用过的界面与粘贴过的链接。macOS 标题条交给 dsh-topbar，本包不含 mac 那条路径。",
+  "version": "0.2.0",
+  "description": "DSH 地址栏路由插件的 Windows 版：短工作区链接、子代理名称识别、每个界面都有自己的链接（会话 / 主面板 / 插件页与组件页 / 任务看板 / 设置），整行即真链接；地址栏对齐主内容区画进 Windows 标题栏，支持 6 色分类标签、下拉置顶「已固定」、点一下全选与最近界面/消息搜索。macOS 标题条交给 dsh-topbar，本包不含 mac 那条路径。",
   "repository": {
     "type": "git",
     "url": "git+https://github.com/DDDMUC/dsh-url-router-win.git"
@@ -39,7 +39,8 @@
         "0.2.0-rc.2": "compatible",
         "0.2.1-rc.3": "compatible",
         "0.2.2-rc.2": "compatible",
-        "0.2.2-rc.3": "compatible"
+        "0.2.2-rc.3": "compatible",
+        "0.3.0-rc.1": "compatible"
       }
     }
   },

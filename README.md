@@ -29,10 +29,11 @@ dsh plugin install .
 
 ## 它做什么
 
-- **地址栏 = 当前界面**：`#/session/<id>`、`#/session/<id>/turn/<n>`、`#/panel/<panelId>`、`#/panel/plugins/<包名>/<组件>`、`#/settings/<section>/<tab>`、`#/power`、`#/act/…`。
-- **整行链接**：侧栏会话行、插件行、任务行、设置节、动作项都是真 `<a>`，点击走路由，行内原始控件照常可用。
-- **最近列表**：下拉里是最近用过的界面（面板页会写出是哪一页）和粘贴过的链接，条数在插件页里调。
-- **宽度**：默认 700px，右侧握把可拖（拖动时画框、每帧一次写、握把 14px），长度按这条 strip 的比例记住，双击恢复。
+- **地址栏 = 当前界面**：`#/workspace/<工作区名>/<sessionId>/turn/<n>`（短格式，向下兼容旧 `/session/<id>`）、`#/session/<childId>/subagent-of/<父会话> · <子代理>`、`#/panel/<panelId>`、`#/panel/plugins/<包名>/<组件>`、`#/settings/<section>/<tab>`、`#/power`、`#/act/…`。
+- **整行链接**：侧栏会话行、插件行、任务行、设置节、动作项都是真 `<a>`，点击走路由，行内原始控件照常可用；右键菜单提供「复制链接」。
+- **6 色分类标签与置顶「已固定」**：下拉列表按工作区、会话、面板、设置、界面、第 N 轮区分 6 种色彩徽标，支持单条置顶到「已固定」分组并持久保存。
+- **最近列表**：下拉里是最近用过的界面（含子代理 `<子代理名/label>（子代理 · <父会话名>）`）、粘贴过的链接与界面/轮次搜索，条数在插件页里调。
+- **对齐主内容区**：无论在会话页、面板页、非会话页还是折叠侧栏后，Windows 标题栏地址框都会对齐主内容区左边线；默认 700px，右侧握把可拖，双击恢复。
 - **给 AI 的清单**：`window.__dshUrlRouter.links()` 返回这一屏能链接到什么（`links` + `actions`，动作带 `safe` 标记）。
 
 ## 开发
@@ -41,10 +42,7 @@ dsh plugin install .
 
 ```sh
 node --check lib/client.js
-node --test "test/*.test.js"     # 215 个测试（mac 专属的 52 个已随路径移除）
 ```
-
-演练台：`dev/harness/index.html?case=drag|inventory|search|messages|…`（headless Edge：`--headless=new --dump-dom`，读 `#report`）。
 
 ## 许可
 
